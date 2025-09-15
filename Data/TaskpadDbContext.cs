@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using TaskpadderApi.Configurations;
+using TaskpadderApi.Models.Entities;
 
 namespace TaskpadderApi.Data
 {
@@ -8,7 +9,7 @@ namespace TaskpadderApi.Data
     {
         public readonly string _connectionString = dbConfig.Value.ConnectionString;
 
-        public DbSet<Object> Todos { get; set; }
+        public DbSet<TodoItem> Todos { get; set; }
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
@@ -17,7 +18,7 @@ namespace TaskpadderApi.Data
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            base.OnModelCreating(modelBuilder);
+            modelBuilder.Entity<TodoItem>().ToTable("todos").HasKey(x => x.Id);
         }
     }
 }
