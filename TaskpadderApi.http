@@ -1,0 +1,6 @@
+@TaskpadderApi_HostAddress = http://localhost:5157
+
+GET {{TaskpadderApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
