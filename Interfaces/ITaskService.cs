@@ -1,15 +1,14 @@
-namespace TaskpadderApi.Interfaces
+namespace TaskpadderApi.Interfaces;
+
+public interface ITaskService
 {
-    public interface ITaskService
-    {
-        Task<IEnumerable<Object>> GetAllAsync();
+    Task<IEnumerable<Object>> GetAllAsync();
 
-        Task<Object> GetAsync(int refId);
+    Task<Object> GetAsync(int refId);
 
-        Task CreateAsync(Object request);
+    Task CreateAsync(Object request);
 
-        Task UpdateAsync(int refId, Object request);
+    Task UpdateAsync(int refId, Object request);
 
-        Task DeleteAsync(int refId);
-    }
+    Task DeleteAsync(int refId);
 }
