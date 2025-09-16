@@ -21,6 +21,12 @@ namespace TaskpadderApi.Models.Entities
         [Column("is_archived")]
         public bool IsArchived { get; set; }
 
+        [Column("is_pinned")]
+        public bool IsPinned { get; set; }
+
+        [Column("is_deleted")]
+        public bool IsDeleted { get; set; }
+
         [Column("priority")]
         public string? Priority { get; set; }
 
