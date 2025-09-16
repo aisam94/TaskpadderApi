@@ -12,6 +12,9 @@ namespace TaskpadderApi.Models.Entities
         [Column("reference_id")]
         public int ReferenceId { get; set; }
 
+        [Column("todo_list_id")]
+        public int TodoListId { get; set; }
+
         [Column("title")]
         public required string Title { get; set; }
 
@@ -46,6 +49,10 @@ namespace TaskpadderApi.Models.Entities
         [Column("updated_at")]
         [DatabaseGenerated(DatabaseGeneratedOption.Computed)]
         public DateTime? UpdatedAt { get; set; }
+
+        [Column("deleted_at")]
+        [DatabaseGenerated(DatabaseGeneratedOption.Computed)]
+        public DateTime? DeletedAt { get; set; }
 
         public TodoItem()
         {
