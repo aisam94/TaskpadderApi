@@ -9,6 +9,9 @@ namespace TaskpadderApi.Models.Entities
         [Column("id")]
         public int Id { get; set; }
 
+        [Column("reference_id")]
+        public int ReferenceId { get; set; }
+
         [Column("title")]
         public required string Title { get; set; }
 
