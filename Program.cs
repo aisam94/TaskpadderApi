@@ -10,7 +10,7 @@ Env.Load("./.env");
 // Add services to the container.
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
-builder.Services.AddScoped<ITaskService, TodoServices>();
+builder.Services.AddScoped<ITodoServices, TodoServices>();
 
 string dbConnStr = Environment.GetEnvironmentVariable("DB_CONN_STRING");
 

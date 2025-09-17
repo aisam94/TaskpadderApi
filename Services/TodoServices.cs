@@ -2,7 +2,7 @@ namespace TaskpadderApi.Services;
 
 using TaskpadderApi.Interfaces;
 
-public class TodoServices : ITaskService
+public class TodoServices : ITodoServices
 {
     public Task CreateAsync(object request)
     {

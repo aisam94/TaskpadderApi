@@ -1,6 +1,6 @@
 namespace TaskpadderApi.Interfaces;
 
-public interface ITaskService
+public interface ITodoServices
 {
     Task<IEnumerable<Object>> GetAllAsync();
 

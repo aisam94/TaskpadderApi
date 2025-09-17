@@ -7,9 +7,9 @@ namespace TaskpadderApi.Controllers;
 [Route("api/[controller]")]
 public class TodosController : ControllerBase
 {
-    private readonly ITaskService _todoServices;
+    private readonly ITodoServices _todoServices;
 
-    public TodosController(ITaskService todoServices)
+    public TodosController(ITodoServices todoServices)
     {
         _todoServices = todoServices;
     }
