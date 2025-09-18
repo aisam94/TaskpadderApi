@@ -9,6 +9,7 @@ public class TaskpadDbContext(DbContextOptions<TaskpadDbContext> options, IOptio
 {
     public readonly string _connectionString = dbConfig.Value.ConnectionString;
 
+    // add table item here
     public DbSet<TodoItem> Todos { get; set; }
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
@@ -18,6 +19,11 @@ public class TaskpadDbContext(DbContextOptions<TaskpadDbContext> options, IOptio
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        modelBuilder.Entity<TodoItem>().ToTable("todos").HasKey(x => x.Id);
+        base.OnModelCreating(modelBuilder);
+
+        // TodoItem
+        modelBuilder.Entity<TodoItem>()
+            .ToTable("todos")
+            .HasKey(x => x.Id);
     }
 }
