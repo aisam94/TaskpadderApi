@@ -1,31 +1,97 @@
 namespace TaskpadderApi.Services;
 
+using AutoMapper;
+using Microsoft.EntityFrameworkCore;
+using TaskpadderApi.Data;
 using TaskpadderApi.Interfaces;
+using TaskpadderApi.Models.Entities;
 
 public class TodoServices : ITodoServices
 {
-    public Task CreateAsync(object request)
+    private readonly TaskpadDbContext _context;
+    private readonly ILogger<TodoServices> _logger;
+    private readonly IMapper _mapper;
+
+    public TodoServices(TaskpadDbContext context, ILogger<TodoServices> logger, IMapper mapper)
     {
-        throw new NotImplementedException();
+        _context = context;
+        _logger = logger;
+        _mapper = mapper;
     }
 
-    public Task DeleteAsync(int refId)
+    public async Task CreateAsync(object request)
     {
-        throw new NotImplementedException();
+        try
+        {
+            TodoItem todo = _mapper.Map<TodoItem>(request);
+            _context.Todos.Add(todo);
+            await _context.SaveChangesAsync();
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "An error occured when creating todo item");
+            throw new Exception("An error occured when creating todo item");
+        }
     }
 
-    public Task<IEnumerable<object>> GetAllAsync()
+    public async Task DeleteAsync(int refId)
     {
-        throw new NotImplementedException();
+        var todo = await _context.Todos.FindAsync(refId);
+        if (todo != null)
+        {
+            _context.Todos.Remove(todo);
+            await _context.SaveChangesAsync();
+        }
+        else
+        {
+            throw new Exception($"No item found with id {refId}");
+        }
     }
 
-    public Task<object> GetAsync(int refId)
+    public async Task<IEnumerable<object>> GetAllAsync()
     {
-        throw new NotImplementedException();
+        var todo = await _context.Todos.ToListAsync();
+
+        if (todo == null)
+        {
+            throw new Exception("No todo items found.");
+        }
+
+        return todo;
     }
 
-    public Task UpdateAsync(int refId, object request)
+    public async Task<object> GetAsync(int refId)
     {
-        throw new NotImplementedException();
+        var todo = await _context.Todos.FindAsync(refId);
+
+        if (todo == null)
+        {
+            throw new Exception($"No todo item with reference id: {refId}");
+        }
+
+        return todo;
+    }
+
+    public async Task UpdateAsync(int refId, object request)
+    {
+        try
+        {
+            var todo = await _context.Todos.FindAsync(refId);
+
+            if (todo == null)
+            {
+                throw new Exception($"Todo item with id {refId} is not found");
+            }
+            // todo.Title = request.Title ?? todo.Title;
+            // todo.Description = request.Description ?? todo.Description;
+            // todo.IsCompleted = request.IsCompleted ?? todo.IsCompleted;
+
+            await _context.SaveChangesAsync();
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, $"An error has occured with updating todo {refId}");
+            throw;
+        }
     }
 }
