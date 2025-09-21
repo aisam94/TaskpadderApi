@@ -17,6 +17,7 @@ builder.Services.AddSwaggerGen();
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 builder.Services.AddProblemDetails();
 builder.Services.AddLogging();
+builder.Services.AddHealthChecks();
 builder.Services.AddScoped<ITodoServices, TodoServices>();
 builder.Services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
 builder.Services.AddDbContext<TaskpadDbContext>(options =>
@@ -25,10 +26,13 @@ builder.Services.AddDbContext<TaskpadDbContext>(options =>
     );
 builder.Services.AddCors(options =>
     {
-        options.AddPolicy("AllowClient", builder =>
-        {
-            builder.WithOrigins(clientBaseUrl).AllowAnyHeader().AllowAnyMethod();
-        });
+        options.AddPolicy("AllowClient",
+            policy =>
+            {
+                policy.WithOrigins(clientBaseUrl)
+                    .AllowAnyHeader()
+                    .AllowAnyMethod();
+            });
     });
 
 var app = builder.Build();
@@ -43,5 +47,6 @@ app.UseHttpsRedirection();
 app.UseCors("AllowClient");
 app.UseAuthorization();
 app.MapControllers();
+app.MapHealthChecks("/healthz");
 
 app.Run();
