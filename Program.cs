@@ -3,30 +3,45 @@ using Microsoft.EntityFrameworkCore;
 using TaskpadderApi.Data;
 using TaskpadderApi.Interfaces;
 using TaskpadderApi.Services;
+using TodolisterApi.Middleware;
 
 var builder = WebApplication.CreateBuilder(args);
 
 Env.Load("./.env");
-// Add services to the container.
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-builder.Services.AddOpenApi();
+string dbConnStr = Environment.GetEnvironmentVariable("DB_CONN_STRING") ?? throw new InvalidOperationException("Database connection is not configured properly.");
+string clientBaseUrl = Environment.GetEnvironmentVariable("CLIENT_BASE_URL") ?? throw new InvalidOperationException("Client base url is not configured.");
+
+builder.Services.AddControllers();
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
+builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
+builder.Services.AddProblemDetails();
+builder.Services.AddLogging();
 builder.Services.AddScoped<ITodoServices, TodoServices>();
-
-string dbConnStr = Environment.GetEnvironmentVariable("DB_CONN_STRING");
-
+builder.Services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
 builder.Services.AddDbContext<TaskpadDbContext>(options =>
     options.UseMySql(dbConnStr, new MySqlServerVersion(new Version(8, 0, 43))
     ).UseSnakeCaseNamingConvention()
     );
+builder.Services.AddCors(options =>
+    {
+        options.AddPolicy("AllowClient", builder =>
+        {
+            builder.WithOrigins(clientBaseUrl).AllowAnyHeader().AllowAnyMethod();
+        });
+    });
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
-    app.MapOpenApi();
+    app.UseSwagger();
+    app.UseSwaggerUI();
 }
 
 app.UseHttpsRedirection();
+app.UseCors("AllowClient");
+app.UseAuthorization();
+app.MapControllers();
 
 app.Run();
