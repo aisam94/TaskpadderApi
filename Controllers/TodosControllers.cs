@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using TaskpadderApi.Interfaces;
 using TaskpadderApi.Middlewares;
+using TaskpadderApi.Models;
 
 namespace TaskpadderApi.Controllers;
 
@@ -17,7 +18,7 @@ public class TodosController : ControllerBase
     }
 
     [HttpPost]
-    public async Task<IActionResult> CreateTodoAsync(Object request)
+    public async Task<IActionResult> CreateTodoAsync(CreateTodoRequest request)
     {
         if (!ModelState.IsValid)
         {
@@ -74,7 +75,7 @@ public class TodosController : ControllerBase
     }
 
     [HttpPost("{id:int}")]
-    public async Task<IActionResult> UpdateTodoAsync(int id, Object request)
+    public async Task<IActionResult> UpdateTodoAsync(int id, UpdateTodoRequest request)
     {
         if (!ModelState.IsValid)
         {
@@ -112,6 +113,5 @@ public class TodosController : ControllerBase
         {
             return StatusCode(500, new { message = $"An error occured while deleting todo {id}", data = ex.Message });
         }
-
     }
 }
