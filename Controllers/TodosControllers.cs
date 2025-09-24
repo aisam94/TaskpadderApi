@@ -1,8 +1,10 @@
 using Microsoft.AspNetCore.Mvc;
 using TaskpadderApi.Interfaces;
+using TaskpadderApi.Middlewares;
 
 namespace TaskpadderApi.Controllers;
 
+[ApiKeyAuth]
 [ApiController]
 [Route("api/[controller]")]
 public class TodosController : ControllerBase
