@@ -11,6 +11,7 @@ public class TaskpadDbContext(DbContextOptions<TaskpadDbContext> options, IOptio
 
     // add table item here
     public DbSet<TodoItem> Todos { get; set; }
+    public DbSet<TodoList> TodoLists { get; set; }
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
@@ -24,6 +25,11 @@ public class TaskpadDbContext(DbContextOptions<TaskpadDbContext> options, IOptio
         // TodoItem
         modelBuilder.Entity<TodoItem>()
             .ToTable("todos")
+            .HasKey(x => x.Id);
+
+        // TodoList
+        modelBuilder.Entity<TodoList>()
+            .ToTable("todo_lists")
             .HasKey(x => x.Id);
     }
 }
