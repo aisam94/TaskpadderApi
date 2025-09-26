@@ -1,4 +1,6 @@
+using System.Threading.RateLimiting;
 using DotNetEnv;
+using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;
 using TaskpadderApi.Data;
 using TaskpadderApi.Interfaces;
@@ -34,6 +36,17 @@ builder.Services.AddCors(options =>
                     .AllowAnyMethod();
             });
     });
+builder.Services.AddRateLimiter(options =>
+{
+    options.AddFixedWindowLimiter("fixedLimiter", opt =>
+    {
+        opt.PermitLimit = 5; // maximum request allowed per window
+        opt.Window = TimeSpan.FromSeconds(10); // time frame for window reset
+        opt.QueueProcessingOrder = QueueProcessingOrder.OldestFirst;
+        opt.QueueLimit = 0; // if request exceed, reject immediately
+    });
+    options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+});
 
 var app = builder.Build();
 
@@ -48,5 +61,6 @@ app.UseCors("AllowClient");
 app.UseAuthorization();
 app.MapControllers();
 app.MapHealthChecks("/healthz");
+app.UseRateLimiter();
 
 app.Run();
