@@ -4,6 +4,7 @@ using AutoMapper;
 using Microsoft.EntityFrameworkCore;
 using TaskpadderApi.Data;
 using TaskpadderApi.Interfaces;
+using TaskpadderApi.Models;
 using TaskpadderApi.Models.Entities;
 
 public class TodoServices : ITodoServices
@@ -93,5 +94,44 @@ public class TodoServices : ITodoServices
             _logger.LogError(ex, $"An error has occured with updating todo {refId}");
             throw;
         }
+    }
+
+    public async Task CreateTodoListAsync(CreateTodoListRequest request)
+    {
+        try
+        {
+            TodoList todoList = _mapper.Map<TodoList>(request);
+            _context.TodoLists.Add(todoList);
+            await _context.SaveChangesAsync();
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "An error occured when creating todo list.");
+            throw new Exception("An error occured when creating todo list.");
+        }
+    }
+
+    public async Task<IEnumerable<object>> GetAllTodoListAsync()
+    {
+        var todoList = await _context.TodoLists.ToListAsync();
+
+        if (todoList == null)
+        {
+            throw new Exception("No todo list found.");
+        }
+
+        return todoList;
+    }
+
+    public async Task<object> GetTodoListAsync(int refId)
+    {
+        var todoList = await _context.TodoLists.FindAsync(refId);
+
+        if (todoList == null)
+        {
+            throw new Exception($"No todo list with reference id: {refId}");
+        }
+
+        return todoList;
     }
 }

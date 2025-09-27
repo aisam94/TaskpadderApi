@@ -1,3 +1,5 @@
+using TaskpadderApi.Models;
+
 namespace TaskpadderApi.Interfaces;
 
 public interface ITodoServices
@@ -11,4 +13,10 @@ public interface ITodoServices
     Task UpdateAsync(int refId, Object request);
 
     Task DeleteAsync(int refId);
+
+    Task CreateTodoListAsync(CreateTodoListRequest request);
+
+    Task<IEnumerable<Object>> GetAllTodoListAsync();
+
+    Task<Object> GetTodoListAsync(int refId);
 }
